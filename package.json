@@ -1,0 +1,58 @@
+{
+  "name": "@bifrostlabs/claude-shield",
+  "version": "1.0.0",
+  "description": "Security & protection hooks for Claude Code — blocks destructive commands, protects sensitive files, audit trail",
+  "keywords": [
+    "claude-code",
+    "claude",
+    "security",
+    "protection",
+    "hooks",
+    "audit",
+    "anthropic",
+    "ai",
+    "plugin"
+  ],
+  "license": "MIT",
+  "author": "Jarrad Bermingham",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Jbermingham1/claude-shield.git"
+  },
+  "homepage": "https://github.com/Jbermingham1/claude-shield",
+  "bugs": {
+    "url": "https://github.com/Jbermingham1/claude-shield/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "bin": {
+    "claude-shield-pre-tool": "./dist/hooks/pre-tool-blocker.js",
+    "claude-shield-post-tool": "./dist/hooks/post-tool-auditor.js"
+  },
+  "files": [
+    "dist/"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.0.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0",
+    "tsup": "^8.0.0"
+  }
+}
